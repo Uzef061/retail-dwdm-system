@@ -1,0 +1,54 @@
+transaction_id,date,customer_id,customer_name,gender,age,city,product_id,product_name,category,unit_price,store_id,store_name,store_city,quantity,sales_amount,day,month,quarter,year,date_str
+1,2026-01-10,101,Aarav Sharma,Male,28,Hyderabad,201,Laptop,Electronics,65000.0,301,Metro Mega Retail,Hyderabad,1,65000.0,10,1,1,2026,2026-01-10
+1,2026-01-10,101,Aarav Sharma,Male,28,Hyderabad,202,Wireless Mouse,Electronics,1200.0,301,Metro Mega Retail,Hyderabad,1,1200.0,10,1,1,2026,2026-01-10
+2,2026-01-12,103,Rohan Verma,Male,45,Mumbai,201,Laptop,Electronics,65000.0,303,Apex City Store,Mumbai,1,65000.0,12,1,1,2026,2026-01-12
+2,2026-01-12,103,Rohan Verma,Male,45,Mumbai,202,Wireless Mouse,Electronics,1200.0,303,Apex City Store,Mumbai,1,1200.0,12,1,1,2026,2026-01-12
+2,2026-01-12,103,Rohan Verma,Male,45,Mumbai,203,Mechanical Keyboard,Electronics,3500.0,303,Apex City Store,Mumbai,1,3500.0,12,1,1,2026,2026-01-12
+3,2026-01-18,105,Vikram Singh,Male,52,Delhi,201,Laptop,Electronics,65000.0,304,Capital Plaza Store,Delhi,1,65000.0,18,1,1,2026,2026-01-18
+3,2026-01-18,105,Vikram Singh,Male,52,Delhi,202,Wireless Mouse,Electronics,1200.0,304,Capital Plaza Store,Delhi,1,1200.0,18,1,1,2026,2026-01-18
+4,2026-02-01,107,Karan Malhotra,Male,39,Mumbai,201,Laptop,Electronics,65000.0,303,Apex City Store,Mumbai,1,65000.0,1,2,1,2026,2026-02-01
+4,2026-02-01,107,Karan Malhotra,Male,39,Mumbai,202,Wireless Mouse,Electronics,1200.0,303,Apex City Store,Mumbai,1,1200.0,1,2,1,2026,2026-02-01
+4,2026-02-01,107,Karan Malhotra,Male,39,Mumbai,204,Noise Cancelling Headphones,Electronics,8500.0,303,Apex City Store,Mumbai,1,8500.0,1,2,1,2026,2026-02-01
+5,2026-02-05,102,Priya Patel,Female,34,Bangalore,203,Mechanical Keyboard,Electronics,3500.0,302,Central Retail Hub,Bangalore,1,3500.0,5,2,1,2026,2026-02-05
+5,2026-02-05,102,Priya Patel,Female,34,Bangalore,204,Noise Cancelling Headphones,Electronics,8500.0,302,Central Retail Hub,Bangalore,1,8500.0,5,2,1,2026,2026-02-05
+6,2026-02-14,104,Sneha Reddy,Female,29,Hyderabad,203,Mechanical Keyboard,Electronics,3500.0,301,Metro Mega Retail,Hyderabad,1,3500.0,14,2,1,2026,2026-02-14
+6,2026-02-14,104,Sneha Reddy,Female,29,Hyderabad,204,Noise Cancelling Headphones,Electronics,8500.0,301,Metro Mega Retail,Hyderabad,1,8500.0,14,2,1,2026,2026-02-14
+7,2026-02-20,110,Meera Nair,Female,41,Bangalore,203,Mechanical Keyboard,Electronics,3500.0,302,Central Retail Hub,Bangalore,1,3500.0,20,2,1,2026,2026-02-20
+7,2026-02-20,110,Meera Nair,Female,41,Bangalore,204,Noise Cancelling Headphones,Electronics,8500.0,302,Central Retail Hub,Bangalore,1,8500.0,20,2,1,2026,2026-02-20
+8,2026-03-02,106,Ananya Roy,Female,23,Bangalore,205,Denim Jacket,Clothing,2800.0,302,Central Retail Hub,Bangalore,1,2800.0,2,3,1,2026,2026-03-02
+8,2026-03-02,106,Ananya Roy,Female,23,Bangalore,206,Slim Fit Jeans,Clothing,2200.0,302,Central Retail Hub,Bangalore,1,2200.0,2,3,1,2026,2026-03-02
+9,2026-03-11,108,Diya Joshi,Female,31,Hyderabad,205,Denim Jacket,Clothing,2800.0,301,Metro Mega Retail,Hyderabad,1,2800.0,11,3,1,2026,2026-03-11
+9,2026-03-11,108,Diya Joshi,Female,31,Hyderabad,206,Slim Fit Jeans,Clothing,2200.0,301,Metro Mega Retail,Hyderabad,1,2200.0,11,3,1,2026,2026-03-11
+9,2026-03-11,108,Diya Joshi,Female,31,Hyderabad,207,Cotton T-Shirt,Clothing,800.0,301,Metro Mega Retail,Hyderabad,2,1600.0,11,3,1,2026,2026-03-11
+10,2026-03-15,112,Kavya Gupta,Female,27,Delhi,205,Denim Jacket,Clothing,2800.0,304,Capital Plaza Store,Delhi,1,2800.0,15,3,1,2026,2026-03-15
+10,2026-03-15,112,Kavya Gupta,Female,27,Delhi,206,Slim Fit Jeans,Clothing,2200.0,304,Capital Plaza Store,Delhi,1,2200.0,15,3,1,2026,2026-03-15
+11,2026-03-22,109,Rahul Kumar,Male,26,Delhi,206,Slim Fit Jeans,Clothing,2200.0,304,Capital Plaza Store,Delhi,2,4400.0,22,3,1,2026,2026-03-22
+11,2026-03-22,109,Rahul Kumar,Male,26,Delhi,207,Cotton T-Shirt,Clothing,800.0,304,Capital Plaza Store,Delhi,1,800.0,22,3,1,2026,2026-03-22
+12,2026-04-05,101,Aarav Sharma,Male,28,Hyderabad,208,Coffee Maker,Home & Kitchen,4500.0,301,Metro Mega Retail,Hyderabad,1,4500.0,5,4,2,2026,2026-04-05
+12,2026-04-05,101,Aarav Sharma,Male,28,Hyderabad,209,Ceramic Mug Set,Home & Kitchen,600.0,301,Metro Mega Retail,Hyderabad,1,600.0,5,4,2,2026,2026-04-05
+13,2026-04-12,103,Rohan Verma,Male,45,Mumbai,208,Coffee Maker,Home & Kitchen,4500.0,303,Apex City Store,Mumbai,1,4500.0,12,4,2,2026,2026-04-12
+13,2026-04-12,103,Rohan Verma,Male,45,Mumbai,209,Ceramic Mug Set,Home & Kitchen,600.0,303,Apex City Store,Mumbai,1,600.0,12,4,2,2026,2026-04-12
+14,2026-04-18,105,Vikram Singh,Male,52,Delhi,208,Coffee Maker,Home & Kitchen,4500.0,304,Capital Plaza Store,Delhi,1,4500.0,18,4,2,2026,2026-04-18
+14,2026-04-18,105,Vikram Singh,Male,52,Delhi,209,Ceramic Mug Set,Home & Kitchen,600.0,304,Capital Plaza Store,Delhi,1,600.0,18,4,2,2026,2026-04-18
+14,2026-04-18,105,Vikram Singh,Male,52,Delhi,210,Non-Stick Frying Pan,Home & Kitchen,1500.0,304,Capital Plaza Store,Delhi,1,1500.0,18,4,2,2026,2026-04-18
+15,2026-04-25,107,Karan Malhotra,Male,39,Mumbai,209,Ceramic Mug Set,Home & Kitchen,600.0,303,Apex City Store,Mumbai,2,1200.0,25,4,2,2026,2026-04-25
+15,2026-04-25,107,Karan Malhotra,Male,39,Mumbai,210,Non-Stick Frying Pan,Home & Kitchen,1500.0,303,Apex City Store,Mumbai,1,1500.0,25,4,2,2026,2026-04-25
+16,2026-05-03,104,Sneha Reddy,Female,29,Hyderabad,211,Data Mining Textbook,Books,950.0,301,Metro Mega Retail,Hyderabad,1,950.0,3,5,2,2026,2026-05-03
+16,2026-05-03,104,Sneha Reddy,Female,29,Hyderabad,212,Python Programming Handbook,Books,750.0,301,Metro Mega Retail,Hyderabad,1,750.0,3,5,2,2026,2026-05-03
+17,2026-05-10,106,Ananya Roy,Female,23,Bangalore,211,Data Mining Textbook,Books,950.0,302,Central Retail Hub,Bangalore,1,950.0,10,5,2,2026,2026-05-10
+17,2026-05-10,106,Ananya Roy,Female,23,Bangalore,212,Python Programming Handbook,Books,750.0,301,Metro Mega Retail,Hyderabad,1,750.0,10,5,2,2026,2026-05-10
+18,2026-05-21,111,Aditya Rao,Male,36,Hyderabad,211,Data Mining Textbook,Books,950.0,301,Metro Mega Retail,Hyderabad,1,950.0,21,5,2,2026,2026-05-21
+18,2026-05-21,111,Aditya Rao,Male,36,Hyderabad,212,Python Programming Handbook,Books,750.0,301,Metro Mega Retail,Hyderabad,1,750.0,21,5,2,2026,2026-05-21
+19,2026-06-04,102,Priya Patel,Female,34,Bangalore,202,Wireless Mouse,Electronics,1200.0,302,Central Retail Hub,Bangalore,1,1200.0,4,6,2,2026,2026-06-04
+19,2026-06-04,102,Priya Patel,Female,34,Bangalore,203,Mechanical Keyboard,Electronics,3500.0,302,Central Retail Hub,Bangalore,1,3500.0,4,6,2,2026,2026-06-04
+20,2026-06-15,101,Aarav Sharma,Male,28,Hyderabad,204,Noise Cancelling Headphones,Electronics,8500.0,301,Metro Mega Retail,Hyderabad,1,8500.0,15,6,2,2026,2026-06-15
+21,2026-06-28,103,Rohan Verma,Male,45,Mumbai,204,Noise Cancelling Headphones,Electronics,8500.0,303,Apex City Store,Mumbai,1,8500.0,28,6,2,2026,2026-06-28
+22,2026-07-08,105,Vikram Singh,Male,52,Delhi,203,Mechanical Keyboard,Electronics,3500.0,304,Capital Plaza Store,Delhi,1,3500.0,8,7,3,2026,2026-07-08
+23,2026-07-19,107,Karan Malhotra,Male,39,Mumbai,205,Denim Jacket,Clothing,2800.0,303,Apex City Store,Mumbai,1,2800.0,19,7,3,2026,2026-07-19
+24,2026-07-29,101,Aarav Sharma,Male,28,Hyderabad,206,Slim Fit Jeans,Clothing,2200.0,301,Metro Mega Retail,Hyderabad,1,2200.0,29,7,3,2026,2026-07-29
+25,2026-08-04,103,Rohan Verma,Male,45,Mumbai,207,Cotton T-Shirt,Clothing,800.0,303,Apex City Store,Mumbai,2,1600.0,4,8,3,2026,2026-08-04
+26,2026-08-14,108,Diya Joshi,Female,31,Hyderabad,208,Coffee Maker,Home & Kitchen,4500.0,301,Metro Mega Retail,Hyderabad,1,4500.0,14,8,3,2026,2026-08-14
+27,2026-08-22,110,Meera Nair,Female,41,Bangalore,209,Ceramic Mug Set,Home & Kitchen,600.0,302,Central Retail Hub,Bangalore,1,600.0,22,8,3,2026,2026-08-22
+28,2026-08-28,105,Vikram Singh,Male,52,Delhi,202,Wireless Mouse,Electronics,1200.0,304,Capital Plaza Store,Delhi,1,1200.0,28,8,3,2026,2026-08-28
+5,2026-02-05,102,Priya Patel,Female,34,Hyderabad,203,Mechanical Keyboard,Electronics,3500.0,302,Central Retail Hub,Bangalore,1,3500.0,5,2,1,2026,2026-02-05
+7,2026-02-20,110,Meera Nair,Female,41,Bangalore,204,Noise Cancelling Headphones,Electronics,8500.0,302,Metro Mega Retail,Bangalore,1,8500.0,20,2,1,2026,2026-02-20
