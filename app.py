@@ -24,22 +24,150 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Custom CSS for Modern Analytics Dashboard Layout
+# Custom CSS with Professional Warm Ivory / Terracotta Light Palette & Dark Mode Support
 st.markdown("""
 <style>
-    /* Global Background & Typography */
+    /* CSS Custom Variables for Warm Ivory / Terracotta Light Mode & Dark Mode Overrides */
+    :root {
+        --bg-main: #FFF8F0;
+        --card-bg: #FFFCF8;
+        --card-border: #E8DCCF;
+        --text-primary: #2F2925;
+        --text-secondary: #6F6259;
+        --text-muted: #8C7D73;
+        --accent-primary: #C96A3D;
+        --accent-secondary: #D99A3D;
+        --banner-bg: #F9F1E8;
+        --banner-text: #2F2925;
+        --banner-border: #E8DCCF;
+        --info-bg: #FDF4EC;
+        --info-text: #7C3A1D;
+        --info-border: #C96A3D;
+        --schema-bg: #FFFCF8;
+        --schema-border: #E8DCCF;
+        --schema-text: #2F2925;
+        --schema-fact-bg: #C96A3D;
+        --schema-fact-text: #FFFFFF;
+        --dm-box-bg: #F9F1E8;
+        --dm-box-border: #E8DCCF;
+        --btn-primary-bg: #C96A3D;
+        --btn-primary-text: #FFFFFF;
+        --btn-primary-hover: #B5592E;
+    }
+
+    /* Media Query System Dark Mode Overrides */
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --bg-main: #0F172A;
+            --card-bg: #1E293B;
+            --card-border: #334155;
+            --text-primary: #F8FAFC;
+            --text-secondary: #CBD5E1;
+            --text-muted: #94A3B8;
+            --accent-primary: #E07A4F;
+            --accent-secondary: #EAA84E;
+            --banner-bg: #1E293B;
+            --banner-text: #E2E8F0;
+            --banner-border: #334155;
+            --info-bg: #1E293B;
+            --info-text: #FFD8C2;
+            --info-border: #E07A4F;
+            --schema-bg: #1E293B;
+            --schema-border: #334155;
+            --schema-text: #F8FAFC;
+            --schema-fact-bg: #C96A3D;
+            --schema-fact-text: #FFFFFF;
+            --dm-box-bg: #1E293B;
+            --dm-box-border: #334155;
+            --btn-primary-bg: #E07A4F;
+            --btn-primary-text: #FFFFFF;
+            --btn-primary-hover: #C96A3D;
+        }
+    }
+
+    /* Streamlit Explicit Dark Mode Attribute Overrides */
+    [data-theme="dark"], .stApp[data-theme="dark"], body[data-theme="dark"] {
+        --bg-main: #0F172A;
+        --card-bg: #1E293B;
+        --card-border: #334155;
+        --text-primary: #F8FAFC;
+        --text-secondary: #CBD5E1;
+        --text-muted: #94A3B8;
+        --accent-primary: #E07A4F;
+        --accent-secondary: #EAA84E;
+        --banner-bg: #1E293B;
+        --banner-text: #E2E8F0;
+        --banner-border: #334155;
+        --info-bg: #1E293B;
+        --info-text: #FFD8C2;
+        --info-border: #E07A4F;
+        --schema-bg: #1E293B;
+        --schema-border: #334155;
+        --schema-text: #F8FAFC;
+        --schema-fact-bg: #C96A3D;
+        --schema-fact-text: #FFFFFF;
+        --dm-box-bg: #1E293B;
+        --dm-box-border: #334155;
+        --btn-primary-bg: #E07A4F;
+        --btn-primary-text: #FFFFFF;
+        --btn-primary-hover: #C96A3D;
+    }
+
+    /* Global App Background & Base Styles */
     .stApp {
-        background-color: #F8FAFC;
+        background-color: var(--bg-main) !important;
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
     
-    /* Dark Navy Sidebar Styling */
+    /* Ensure Streamlit Headings, Text & Component Labels Adapt */
+    .stMarkdown, .stMarkdown p, h1, h2, h3, h4, h5, h6, label {
+        color: var(--text-primary) !important;
+    }
+    div[data-testid="stCaptionContainer"], div[data-testid="stCaptionContainer"] p {
+        color: var(--text-secondary) !important;
+    }
+    div[data-testid="stExpander"] details summary span {
+        color: var(--text-primary) !important;
+    }
+    div[data-testid="stTable"] table {
+        color: var(--text-primary) !important;
+    }
+    a {
+        color: var(--accent-primary) !important;
+    }
+
+    /* Buttons Styling */
+    div.stButton > button {
+        background-color: var(--btn-primary-bg) !important;
+        color: var(--btn-primary-text) !important;
+        border: 1px solid var(--btn-primary-bg) !important;
+        border-radius: 6px !important;
+        font-weight: 600 !important;
+        transition: all 0.15s ease-in-out !important;
+    }
+    div.stButton > button:hover {
+        background-color: var(--btn-primary-hover) !important;
+        border-color: var(--btn-primary-hover) !important;
+        color: #FFFFFF !important;
+    }
+
+    /* Form Inputs, Selectboxes & Control Elements */
+    div[data-baseweb="select"] > div, div[data-baseweb="input"] > div, input, textarea {
+        background-color: var(--card-bg) !important;
+        color: var(--text-primary) !important;
+        border-color: var(--card-border) !important;
+    }
+    div[data-baseweb="select"] * {
+        color: var(--text-primary) !important;
+    }
+
+    /* Dark Charcoal Sidebar Styling */
     section[data-testid="stSidebar"] {
-        background-color: #0F172A !important;
-        border-right: 1px solid #1E293B !important;
+        background-color: #26201C !important;
+        border-right: 1px solid #3A322C !important;
     }
     section[data-testid="stSidebar"] * {
-        color: #E2E8F0 !important;
+        color: #E8DCCF !important;
     }
     
     /* Sidebar Branding Header */
@@ -60,24 +188,24 @@ st.markdown("""
     }
     .sidebar-subtitle {
         font-size: 13px;
-        color: #94A3B8 !important;
+        color: #D9C8B8 !important;
         font-weight: 600;
         margin-top: 2px;
     }
     .sidebar-caption {
         font-size: 11px;
-        color: #64748B !important;
+        color: #A8988A !important;
         margin-top: 3px;
         font-style: italic;
     }
     .sidebar-divider {
-        border-bottom: 1px solid #1E293B;
+        border-bottom: 1px solid #3A322C;
         margin: 15px 0px 10px 0px;
     }
 
-    /* Navigation Group Section Titles via CSS */
+    /* Navigation Group Section Titles */
     div[data-testid="stRadio"] > label {
-        display: none !important; /* Hide default radio label */
+        display: none !important;
     }
     div[data-testid="stRadio"] div[role="radiogroup"] {
         gap: 4px;
@@ -87,7 +215,7 @@ st.markdown("""
         display: block;
         font-size: 11px;
         font-weight: 700;
-        color: #64748B;
+        color: #A8988A;
         letter-spacing: 1px;
         margin-bottom: 6px;
         margin-top: 4px;
@@ -97,7 +225,7 @@ st.markdown("""
         display: block;
         font-size: 11px;
         font-weight: 700;
-        color: #64748B;
+        color: #A8988A;
         letter-spacing: 1px;
         margin-bottom: 6px;
         margin-top: 18px;
@@ -109,7 +237,7 @@ st.markdown("""
         padding: 9px 12px !important;
         border-radius: 6px !important;
         border-left: 4px solid transparent !important;
-        color: #94A3B8 !important;
+        color: #D9C8B8 !important;
         font-size: 14px !important;
         font-weight: 500 !important;
         transition: all 0.15s ease-in-out;
@@ -117,14 +245,14 @@ st.markdown("""
         margin-bottom: 2px;
     }
     div[data-testid="stRadio"] div[role="radiogroup"] > label:hover {
-        background-color: #1E293B !important;
-        color: #F8FAFC !important;
+        background-color: #382F2A !important;
+        color: #FFF8F0 !important;
     }
 
     /* Active Selected Radio Item */
     div[data-testid="stRadio"] div[role="radiogroup"] > label[aria-checked="true"] {
-        background-color: #1E293B !important;
-        border-left: 4px solid #2563EB !important;
+        background-color: #382F2A !important;
+        border-left: 4px solid var(--accent-primary) !important;
         color: #FFFFFF !important;
         font-weight: 700 !important;
     }
@@ -137,10 +265,10 @@ st.markdown("""
         display: none !important;
     }
 
-    /* Status Card */
+    /* Sidebar Status Card */
     .status-card {
-        background-color: #1E293B;
-        border: 1px solid #334155;
+        background-color: #382F2A;
+        border: 1px solid #4A3E38;
         border-radius: 8px;
         padding: 12px 14px;
         margin-top: 25px;
@@ -156,14 +284,14 @@ st.markdown("""
     }
     .status-subtitle {
         font-size: 11px;
-        color: #94A3B8 !important;
+        color: #D9C8B8 !important;
         margin-left: 18px;
         margin-top: 2px;
     }
     .sidebar-footer-text {
         text-align: center;
         font-size: 11px;
-        color: #64748B !important;
+        color: #A8988A !important;
         margin-top: 6px;
     }
     
@@ -171,27 +299,27 @@ st.markdown("""
     .page-title {
         font-size: 26px;
         font-weight: 800;
-        color: #0F172A;
+        color: var(--text-primary) !important;
         margin-bottom: 4px;
     }
     .page-subtitle {
         font-size: 14px;
-        color: #64748B;
+        color: var(--text-secondary) !important;
         margin-bottom: 25px;
     }
 
-    /* Clean Card Container */
+    /* Theme-Aware Metric Card */
     .metric-card {
-        background: #FFFFFF;
-        border: 1px solid #E2E8F0;
+        background: var(--card-bg) !important;
+        border: 1px solid var(--card-border) !important;
         border-radius: 10px;
         padding: 18px 20px;
-        box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+        box-shadow: 0 1px 3px rgba(0,0,0,0.03);
     }
     .metric-card-label {
         font-size: 12px;
         font-weight: 700;
-        color: #64748B;
+        color: var(--text-secondary) !important;
         text-transform: uppercase;
         letter-spacing: 0.5px;
         margin-bottom: 6px;
@@ -199,51 +327,56 @@ st.markdown("""
     .metric-card-value {
         font-size: 24px;
         font-weight: 800;
-        color: #0F172A;
-    }
-    .metric-card-sub {
-        font-size: 12px;
-        color: #10B981;
-        font-weight: 600;
-        margin-top: 4px;
+        color: var(--text-primary) !important;
     }
 
     /* Concept & Visual Flow Banners */
     .flow-banner {
-        background-color: #F1F5F9;
-        border: 1px solid #CBD5E1;
+        background-color: var(--banner-bg) !important;
+        border: 1px solid var(--banner-border) !important;
         border-radius: 8px;
         padding: 12px 18px;
         font-size: 13px;
         font-weight: 600;
-        color: #334155;
+        color: var(--banner-text) !important;
         text-align: center;
         margin-bottom: 20px;
     }
 
     .info-card {
-        background-color: #EFF6FF;
-        border-left: 4px solid #2563EB;
+        background-color: var(--info-bg) !important;
+        border-left: 4px solid var(--info-border) !important;
         border-radius: 6px;
         padding: 14px 18px;
         font-size: 13px;
-        color: #1E40AF;
+        color: var(--info-text) !important;
         margin-bottom: 20px;
     }
 
-    /* Star Schema Card Node */
+    .dm-info-box {
+        background-color: var(--dm-box-bg) !important;
+        border: 1px solid var(--dm-box-border) !important;
+        border-radius: 6px;
+        padding: 12px;
+        font-size: 13px;
+        color: var(--text-primary) !important;
+        margin-bottom: 15px;
+    }
+
+    /* Star Schema Card Nodes */
     .schema-node {
-        background-color: #FFFFFF;
-        border: 1px solid #CBD5E1;
+        background-color: var(--schema-bg) !important;
+        border: 1px solid var(--schema-border) !important;
         border-radius: 8px;
         padding: 12px;
         text-align: center;
         font-size: 13px;
+        color: var(--schema-text) !important;
     }
     .schema-fact {
-        background-color: #1E3A8A;
-        color: #FFFFFF !important;
-        border: 1px solid #1E3A8A;
+        background-color: var(--schema-fact-bg) !important;
+        color: var(--schema-fact-text) !important;
+        border: 1px solid var(--schema-fact-bg) !important;
         border-radius: 8px;
         padding: 16px;
         text-align: center;
@@ -255,10 +388,10 @@ st.markdown("""
     .app-footer {
         text-align: center;
         font-size: 12px;
-        color: #94A3B8;
+        color: var(--text-muted) !important;
         padding-top: 40px;
         padding-bottom: 10px;
-        border-top: 1px solid #E2E8F0;
+        border-top: 1px solid var(--card-border) !important;
         margin-top: 40px;
     }
 </style>
@@ -272,6 +405,19 @@ def initialize_system():
     return metrics
 
 etl_metrics = initialize_system()
+
+# Helper function to apply dark/light transparent theme to Plotly charts
+def apply_chart_theme(fig, height=280):
+    fig.update_layout(
+        paper_bgcolor='rgba(0,0,0,0)',
+        plot_bgcolor='rgba(0,0,0,0)',
+        font=dict(color='gray'),
+        margin=dict(l=15, r=15, t=25, b=15),
+        height=height
+    )
+    fig.update_xaxes(showgrid=True, gridcolor='rgba(128,128,128,0.15)')
+    fig.update_yaxes(showgrid=True, gridcolor='rgba(128,128,128,0.15)')
+    return fig
 
 # Sidebar Header Branding
 st.sidebar.markdown("""
@@ -388,8 +534,8 @@ if "Dashboard" in nav_choice:
         m_sales['Month_Year'] = m_sales.apply(lambda r: f"2026-{int(r['month']):02d}", axis=1)
         fig_m = px.line(m_sales, x='Month_Year', y='total_sales', markers=True,
                         labels={'total_sales': 'Revenue (₹)', 'Month_Year': 'Month'},
-                        color_discrete_sequence=['#2563EB'])
-        fig_m.update_layout(template="plotly_white", margin=dict(l=10, r=10, t=20, b=10), height=280)
+                        color_discrete_sequence=['#C96A3D'])
+        apply_chart_theme(fig_m, height=280)
         st.plotly_chart(fig_m, use_container_width=True)
 
     with r1_col2:
@@ -402,13 +548,13 @@ if "Dashboard" in nav_choice:
             ORDER BY total_sales DESC;
         """)
         fig_c = px.pie(c_sales, names='category', values='total_sales', hole=0.45,
-                       color_discrete_sequence=['#1E3A8A', '#2563EB', '#3B82F6', '#93C5FD'])
-        fig_c.update_layout(template="plotly_white", margin=dict(l=10, r=10, t=20, b=10), height=280)
+                       color_discrete_sequence=['#C96A3D', '#D99A3D', '#7C3A1D', '#E8A87C'])
+        apply_chart_theme(fig_c, height=280)
         st.plotly_chart(fig_c, use_container_width=True)
 
     st.markdown("<br>", unsafe_allow_html=True)
 
-    # ROW 2: Top 5 Products (BUG FIX: ORDER BY total_sales DESC LIMIT 5)
+    # ROW 2: Top 5 Products by Revenue
     st.subheader("Top 5 Products by Revenue")
     top5_df = run_query("""
         SELECT p.product_name, SUM(f.sales_amount) as total_sales
@@ -418,12 +564,11 @@ if "Dashboard" in nav_choice:
         ORDER BY total_sales DESC
         LIMIT 5;
     """)
-    # Reverse order for top-down presentation in horizontal bar chart
     top5_display = top5_df.iloc[::-1]
     fig_top5 = px.bar(top5_display, y='product_name', x='total_sales', orientation='h',
                       labels={'total_sales': 'Total Revenue (₹)', 'product_name': 'Product'},
-                      color_discrete_sequence=['#1E3A8A'])
-    fig_top5.update_layout(template="plotly_white", margin=dict(l=10, r=10, t=20, b=10), height=260)
+                      color_discrete_sequence=['#C96A3D'])
+    apply_chart_theme(fig_top5, height=260)
     st.plotly_chart(fig_top5, use_container_width=True)
 
     st.markdown("<br>", unsafe_allow_html=True)
@@ -431,14 +576,12 @@ if "Dashboard" in nav_choice:
     # ROW 3: Data-Driven Business Insights
     st.subheader("💡 Data-Driven Business Insights")
     
-    # Compute dynamic Apriori association rule
     apr_res = run_apriori(min_support=0.08, min_confidence=0.5)
     assoc_insight_text = "No strong association rule found with current thresholds."
     if "rules" in apr_res and not apr_res["rules"].empty:
         top_rule = apr_res["rules"].sort_values(by=['confidence', 'lift'], ascending=False).iloc[0]
-        assoc_insight_text = f"**{top_rule['antecedents_str']} ➔ {top_rule['consequents_str']}**<br><span style='font-size: 12px; color: #64748B;'>Confidence: {top_rule['confidence']*100:.0f}% | Lift: {top_rule['lift']}</span>"
+        assoc_insight_text = f"**{top_rule['antecedents_str']} ➔ {top_rule['consequents_str']}**<br><span style='font-size: 12px; color: var(--text-secondary);'>Confidence: {top_rule['confidence']*100:.0f}% | Lift: {top_rule['lift']}</span>"
 
-    # Compute dynamic K-Means cluster count
     km_res = run_kmeans_clustering(n_clusters=3)
     cluster_count_text = "3 customer segments identified"
     if "df" in km_res:
@@ -480,14 +623,14 @@ if "Dashboard" in nav_choice:
         st.markdown(f'''
         <div class="metric-card">
             <div class="metric-card-label">🔗 STRONGEST PRODUCT ASSOCIATION</div>
-            <div style="font-size: 15px; font-weight: 700; color: #0F172A; margin-top: 4px;">{assoc_insight_text}</div>
+            <div style="font-size: 15px; font-weight: 700; color: var(--text-primary); margin-top: 4px;">{assoc_insight_text}</div>
         </div>
         ''', unsafe_allow_html=True)
     with ic6:
         st.markdown(f'''
         <div class="metric-card">
             <div class="metric-card-label">👥 CUSTOMER SEGMENTATION</div>
-            <div style="font-size: 18px; font-weight: 800; color: #0F172A; margin-top: 4px;">{cluster_count_text}</div>
+            <div style="font-size: 18px; font-weight: 800; color: var(--text-primary); margin-top: 4px;">{cluster_count_text}</div>
         </div>
         ''', unsafe_allow_html=True)
 
@@ -499,14 +642,12 @@ elif "Data Preparation" in nav_choice:
     st.markdown('<div class="page-title">Data Preprocessing & ETL Pipeline</div>', unsafe_allow_html=True)
     st.markdown('<div class="page-subtitle">Extract raw retail transactions, handle missing values and duplicates, and load cleaned tables into the SQLite Data Warehouse.</div>', unsafe_allow_html=True)
 
-    # Visual Flow Banner
     st.markdown("""
     <div class="flow-banner">
         ① EXTRACT (Raw CSV) &nbsp;&nbsp;➔&nbsp;&nbsp; ② TRANSFORM (Clean + Validate + Calculate) &nbsp;&nbsp;➔&nbsp;&nbsp; ③ LOAD (SQLite Data Warehouse)
     </div>
     """, unsafe_allow_html=True)
 
-    # Compact Metrics Row
     m1, m2, m3, m4, m5 = st.columns(5)
     with m1:
         st.markdown(f'<div class="metric-card"><div class="metric-card-label">Raw Records</div><div class="metric-card-value">{etl_metrics["raw_records"]}</div></div>', unsafe_allow_html=True)
@@ -521,7 +662,6 @@ elif "Data Preparation" in nav_choice:
 
     st.markdown("<br>", unsafe_allow_html=True)
 
-    # Raw Data Section
     st.subheader("1. Raw CSV Dataset (Before Cleaning)")
     raw_csv_path = os.path.join(BASE_DIR, "data", "raw_retail_data.csv")
     if os.path.exists(raw_csv_path):
@@ -532,7 +672,6 @@ elif "Data Preparation" in nav_choice:
 
     st.markdown("<br>", unsafe_allow_html=True)
 
-    # Cleaned Data Section
     st.subheader("2. Cleaned Dataset (Post-ETL Transformation)")
     cleaned_csv_path = os.path.join(BASE_DIR, "data", "cleaned_retail_data.csv")
     if os.path.exists(cleaned_csv_path):
@@ -555,25 +694,24 @@ elif "Data Warehouse" in nav_choice:
     </div>
     """, unsafe_allow_html=True)
 
-    # Visual Star Schema Diagram Cards
     st.subheader("Star Schema Architecture")
     
     col_schema1, col_schema2, col_schema3 = st.columns([1, 1.4, 1])
     with col_schema2:
-        st.markdown('<div class="schema-node"><b>DIM_DATE</b><br><span style="font-size:11px; color:#64748B;">date_id | date | day | month | quarter | year</span></div>', unsafe_allow_html=True)
-        st.markdown('<div style="text-align:center; color:#94A3B8; font-weight:bold;">│</div>', unsafe_allow_html=True)
+        st.markdown('<div class="schema-node"><b>DIM_DATE</b><br><span style="font-size:11px; color: var(--text-secondary);">date_id | date | day | month | quarter | year</span></div>', unsafe_allow_html=True)
+        st.markdown('<div style="text-align:center; color: var(--text-muted); font-weight:bold;">│</div>', unsafe_allow_html=True)
     
     c_left, c_center, c_right = st.columns([1, 1.4, 1])
     with c_left:
-        st.markdown('<div class="schema-node"><b>DIM_CUSTOMER</b><br><span style="font-size:11px; color:#64748B;">customer_id | customer_name<br>gender | age | city</span></div>', unsafe_allow_html=True)
+        st.markdown('<div class="schema-node"><b>DIM_CUSTOMER</b><br><span style="font-size:11px; color: var(--text-secondary);">customer_id | customer_name<br>gender | age | city</span></div>', unsafe_allow_html=True)
     with c_center:
         st.markdown('<div class="schema-fact">FACT_SALES<br><span style="font-weight:normal; font-size:12px;">sale_id | date_id | customer_id | product_id | store_id<br>quantity | unit_price | sales_amount</span></div>', unsafe_allow_html=True)
     with c_right:
-        st.markdown('<div class="schema-node"><b>DIM_PRODUCT</b><br><span style="font-size:11px; color:#64748B;">product_id | product_name<br>category | unit_price</span></div>', unsafe_allow_html=True)
+        st.markdown('<div class="schema-node"><b>DIM_PRODUCT</b><br><span style="font-size:11px; color: var(--text-secondary);">product_id | product_name<br>category | unit_price</span></div>', unsafe_allow_html=True)
 
     with col_schema2:
-        st.markdown('<div style="text-align:center; color:#94A3B8; font-weight:bold;">│</div>', unsafe_allow_html=True)
-        st.markdown('<div class="schema-node"><b>DIM_STORE</b><br><span style="font-size:11px; color:#64748B;">store_id | store_name | city</span></div>', unsafe_allow_html=True)
+        st.markdown('<div style="text-align:center; color: var(--text-muted); font-weight:bold;">│</div>', unsafe_allow_html=True)
+        st.markdown('<div class="schema-node"><b>DIM_STORE</b><br><span style="font-size:11px; color: var(--text-secondary);">store_id | store_name | city</span></div>', unsafe_allow_html=True)
 
     st.markdown("<br>", unsafe_allow_html=True)
     st.subheader("Data Warehouse Tables Preview")
@@ -648,8 +786,8 @@ elif "OLAP" in nav_choice:
             df_rollup = run_query("SELECT d.date, SUM(f.sales_amount) as total_sales FROM fact_sales f JOIN dim_date d ON f.date_id = d.date_id GROUP BY d.date ORDER BY d.date;")
             x_col = 'date'
 
-        fig_ru = px.bar(df_rollup, x=x_col, y='total_sales', labels={'total_sales': 'Total Sales (₹)'}, color_discrete_sequence=['#2563EB'])
-        fig_ru.update_layout(template="plotly_white", height=300)
+        fig_ru = px.bar(df_rollup, x=x_col, y='total_sales', labels={'total_sales': 'Total Sales (₹)'}, color_discrete_sequence=['#C96A3D'])
+        apply_chart_theme(fig_ru, height=300)
         st.plotly_chart(fig_ru, use_container_width=True)
         st.dataframe(df_rollup, use_container_width=True)
 
@@ -745,8 +883,8 @@ elif "OLAP" in nav_choice:
         st.write("#### Cross-Tabulation Matrix")
         st.dataframe(cross_tab, use_container_width=True)
 
-        fig_pivot = px.imshow(cross_tab, text_auto=True, color_continuous_scale="Blues", labels=dict(x="Category", y="City", color="Sales (₹)"))
-        fig_pivot.update_layout(template="plotly_white", height=300)
+        fig_pivot = px.imshow(cross_tab, text_auto=True, color_continuous_scale="Oranges", labels=dict(x="Category", y="City", color="Sales (₹)"))
+        apply_chart_theme(fig_pivot, height=300)
         st.plotly_chart(fig_pivot, use_container_width=True)
 
 
@@ -766,7 +904,7 @@ elif "Data Mining" in nav_choice:
     # A. DECISION TREE
     with dm_tab1:
         st.markdown("""
-        <div style="background:#F8FAFC; border:1px solid #E2E8F0; padding:12px; border-radius:6px; font-size:13px; margin-bottom:15px;">
+        <div class="dm-info-box">
             <b>WHAT?</b> Predict whether a customer is <i>High Value</i> or <i>Regular</i>.<br>
             <b>INPUT FEATURES:</b> Total Spending, Purchase Frequency, Average Order Value, Age<br>
             <b>MODEL:</b> Decision Tree Classifier (max_depth=3)<br>
@@ -814,7 +952,7 @@ elif "Data Mining" in nav_choice:
     # B. APRIORI
     with dm_tab2:
         st.markdown("""
-        <div style="background:#F8FAFC; border:1px solid #E2E8F0; padding:12px; border-radius:6px; font-size:13px; margin-bottom:15px;">
+        <div class="dm-info-box">
             <b>WHAT?</b> Finds products that are frequently purchased together (Market Basket Analysis).<br>
             <b>METRICS:</b> Support (Frequency), Confidence (Conditional Probability), Lift (Association Strength)
         </div>
@@ -837,8 +975,8 @@ elif "Data Mining" in nav_choice:
             st.markdown(f'''
             <div class="metric-card">
                 <div class="metric-card-label">🏆 STRONGEST GENERATED ASSOCIATION RULE</div>
-                <div style="font-size: 18px; font-weight: 800; color: #0F172A; margin-top: 4px;">{top_r['antecedents_str']} ➔ {top_r['consequents_str']}</div>
-                <div style="font-size: 13px; color: #2563EB; font-weight: 600; margin-top: 4px;">Confidence: {top_r['confidence']*100:.0f}% | Lift: {top_r['lift']} | Support: {top_r['support']}</div>
+                <div style="font-size: 18px; font-weight: 800; color: var(--text-primary); margin-top: 4px;">{top_r['antecedents_str']} ➔ {top_r['consequents_str']}</div>
+                <div style="font-size: 13px; color: var(--accent-primary); font-weight: 600; margin-top: 4px;">Confidence: {top_r['confidence']*100:.0f}% | Lift: {top_r['lift']} | Support: {top_r['support']}</div>
             </div>
             ''', unsafe_allow_html=True)
 
@@ -857,7 +995,7 @@ elif "Data Mining" in nav_choice:
     # C. K-MEANS
     with dm_tab3:
         st.markdown("""
-        <div style="background:#F8FAFC; border:1px solid #E2E8F0; padding:12px; border-radius:6px; font-size:13px; margin-bottom:15px;">
+        <div class="dm-info-box">
             <b>WHAT?</b> Groups customers with similar purchasing behaviour into <i>K=3</i> clusters.<br>
             <b>FEATURES:</b> Total Spending, Purchase Frequency, Average Order Value
         </div>
@@ -872,8 +1010,8 @@ elif "Data Mining" in nav_choice:
             fig_km = px.scatter(cluster_df, x='total_spending', y='purchase_frequency', color='cluster_label',
                                 hover_data=['customer_name', 'city', 'avg_order_value'],
                                 labels={'total_spending': 'Total Spending (₹)', 'purchase_frequency': 'Purchase Frequency'},
-                                size='avg_order_value', color_discrete_sequence=['#1E3A8A', '#2563EB', '#64748B'])
-            fig_km.update_layout(template="plotly_white", height=320)
+                                size='avg_order_value', color_discrete_sequence=['#C96A3D', '#D99A3D', '#7C3A1D'])
+            apply_chart_theme(fig_km, height=320)
             st.plotly_chart(fig_km, use_container_width=True)
 
             with st.expander("View Customer Cluster Assignments"):
