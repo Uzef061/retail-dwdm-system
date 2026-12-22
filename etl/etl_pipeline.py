@@ -24,6 +24,17 @@ def run_etl():
     raw_df = pd.read_csv(RAW_DATA_PATH)
     raw_records_count = len(raw_df)
 
+    required_columns = {
+        "date", "customer_id", "customer_name", "gender", "age", "city",
+        "product_id", "product_name", "category", "unit_price",
+        "store_id", "store_name", "store_city", "quantity"
+    }
+    missing_columns = sorted(required_columns.difference(raw_df.columns))
+    if missing_columns:
+        raise ValueError(f"Raw dataset is missing required columns: {', '.join(missing_columns)}")
+    if raw_df.empty:
+        raise ValueError("Raw dataset contains no transactions.")
+
     # 2. TRANSFORM
     # Count missing values before handling
     missing_count = raw_df.isnull().sum().sum()
@@ -39,11 +50,32 @@ def run_etl():
     duplicates_count = df.duplicated().sum()
     df = df.drop_duplicates().reset_index(drop=True)
 
-    # Data type conversions and formatting
-    df['date'] = pd.to_datetime(df['date'])
+    # Data type conversions and validation
+    df['date'] = pd.to_datetime(df['date'], errors='coerce')
+    numeric_columns = ['customer_id', 'age', 'product_id', 'unit_price', 'store_id', 'quantity']
+    for column in numeric_columns:
+        df[column] = pd.to_numeric(df[column], errors='coerce')
+
+    required_values = ['date', 'customer_id', 'customer_name', 'product_id',
+                       'product_name', 'category', 'unit_price', 'store_id',
+                       'store_name', 'store_city', 'quantity']
+    invalid_rows = df[required_values].isnull().any(axis=1)
+    if invalid_rows.any():
+        raise ValueError(
+            f"Dataset contains {int(invalid_rows.sum())} row(s) with missing or invalid required values."
+        )
+    if (df['quantity'] <= 0).any():
+        raise ValueError("Quantity must be greater than zero for every transaction.")
+    if (df['unit_price'] < 0).any():
+        raise ValueError("Unit price cannot be negative.")
+
+    df['customer_id'] = df['customer_id'].astype(int)
+    df['age'] = df['age'].fillna(0).astype(int)
+    df['product_id'] = df['product_id'].astype(int)
+    df['store_id'] = df['store_id'].astype(int)
     df['quantity'] = df['quantity'].astype(int)
     df['unit_price'] = df['unit_price'].astype(float)
-    
+
     # Compute sales amount (Quantity * Unit Price)
     df['sales_amount'] = df['quantity'] * df['unit_price']
 
@@ -56,9 +88,6 @@ def run_etl():
 
     cleaned_records_count = len(df)
     
-    # Save cleaned dataset CSV for transparency
-    df.to_csv(CLEANED_DATA_PATH, index=False)
-
     # 3. LOAD into Data Warehouse (SQLite Star Schema)
     init_db()
     conn = get_connection()
@@ -127,8 +156,14 @@ def run_etl():
 
         conn.commit()
 
+    except Exception:
+        conn.rollback()
+        raise
     finally:
         conn.close()
+
+    # Publish the cleaned extract only after the warehouse transaction succeeds.
+    df.to_csv(CLEANED_DATA_PATH, index=False)
 
     etl_metrics = {
         "raw_records": raw_records_count,
